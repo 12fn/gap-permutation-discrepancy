@@ -1,0 +1,43 @@
+% written by figure/figure.py
+\begin{tikzpicture}[x=0.0185cm,y=-0.0185cm]
+\draw[line width=0.40pt] (60.0,300.0) -- (600.0,300.0);
+\draw[line width=0.40pt] (60.0,300.0) -- (60.0,30.0);
+\draw[line width=0.40pt] (55.0,249.4) -- (60.0,249.4);
+\node[inner sep=0pt,font=\small,anchor=east] at (50.0,249.4) {$0.25$};
+\draw[line width=0.40pt] (55.0,165.0) -- (60.0,165.0);
+\node[inner sep=0pt,font=\small,anchor=east] at (50.0,165.0) {$0.30$};
+\draw[line width=0.40pt] (55.0,80.6) -- (60.0,80.6);
+\node[inner sep=0pt,font=\small,anchor=east] at (50.0,80.6) {$0.35$};
+\draw[line width=0.50pt,dashed] (60.0,273.5) -- (600.0,273.5);
+\node[inner sep=0pt,font=\small,anchor=west] at (608.0,273.5) {$\frac1{3\sqrt2}=0.2357\ldots$};
+\draw[line width=0.50pt,dashed] (60.0,58.9) -- (600.0,58.9);
+\node[inner sep=0pt,font=\small,anchor=west] at (608.0,58.9) {$\frac49\sqrt{\frac23}=0.3628\ldots$};
+\draw[line width=1.30pt] (81.0,74.6) -- (99.0,74.6);
+\node[inner sep=0pt,font=\small] at (90.0,316.0) {$2$};
+\draw[line width=0.5pt,fill=black!27] (122,58.9) rectangle (138,140.9);
+\node[inner sep=0pt,font=\small] at (130.0,316.0) {$3$};
+\draw[line width=0.5pt,fill=black!27] (162,62.3) rectangle (178,174.1);
+\node[inner sep=0pt,font=\small] at (170.0,316.0) {$4$};
+\draw[line width=0.5pt,fill=black!27] (202,67.5) rectangle (218,194.0);
+\node[inner sep=0pt,font=\small] at (210.0,316.0) {$5$};
+\draw[line width=0.5pt,fill=black!27] (242,72.2) rectangle (258,207.2);
+\node[inner sep=0pt,font=\small] at (250.0,316.0) {$6$};
+\draw[line width=0.5pt,fill=black!27] (282,76.1) rectangle (298,216.7);
+\node[inner sep=0pt,font=\small] at (290.0,316.0) {$7$};
+\draw[line width=0.5pt,fill=black!27] (322,79.3) rectangle (338,223.8);
+\node[inner sep=0pt,font=\small] at (330.0,316.0) {$8$};
+\draw[line width=0.5pt,fill=black!27] (362,82.0) rectangle (378,229.3);
+\node[inner sep=0pt,font=\small] at (370.0,316.0) {$9$};
+\draw[line width=0.5pt,fill=black!27] (402,84.3) rectangle (418,233.7);
+\node[inner sep=0pt,font=\small] at (410.0,316.0) {$10$};
+\draw[line width=0.5pt,fill=black!27] (442,86.2) rectangle (458,237.3);
+\node[inner sep=0pt,font=\small] at (450.0,316.0) {$11$};
+\draw[line width=0.5pt,fill=black!27] (482,87.8) rectangle (498,240.4);
+\node[inner sep=0pt,font=\small] at (490.0,316.0) {$12$};
+\draw[line width=0.5pt,fill=black!27] (522,89.2) rectangle (538,242.9);
+\node[inner sep=0pt,font=\small] at (530.0,316.0) {$13$};
+\draw[line width=0.5pt,fill=black!27] (562,90.5) rectangle (578,245.1);
+\node[inner sep=0pt,font=\small] at (570.0,316.0) {$14$};
+\node[inner sep=0pt,font=\small] at (330.0,343.0) {number $N$ of gaps};
+\node[inner sep=0pt,font=\small,anchor=west] at (10.0,14.0) {$\bar r_S/(\sigma_SN^{3/2})$};
+\end{tikzpicture}

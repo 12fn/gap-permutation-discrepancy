@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Tomás García (2026) for the conjecture and the two constants, and Szarek (1976) for the constant behind the lower bound."
+title: "The average discrepancy over all orders of the gaps: a conjecture of Tomás García"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/gap-permutation-discrepancy"
+repository-code: "https://github.com/12fn/gap-permutation-discrepancy"
+license: Apache-2.0
+keywords:
+  - discrepancy
+  - random permutation
+  - partial sums
+  - Khinchin inequality
+  - Gini mean difference
+references:
+  - type: article
+    authors:
+      - family-names: "Tomás García"
+        given-names: "R."
+    title: "A general lower bound for average local discrepancy and an application to the Farey sequence"
+    journal: "Mathematics"
+    volume: 14
+    year: 2026
+    doi: "10.3390/math14142543"
+    notes: "Article 2543"
+  - type: article
+    authors:
+      - family-names: "Szarek"
+        given-names: "S. J."
+    title: "On the best constants in the Khinchin inequality"
+    journal: "Studia Mathematica"
+    volume: 58
+    start: 197
+    end: 208
+    year: 1976

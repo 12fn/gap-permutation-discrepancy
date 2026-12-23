@@ -1,0 +1,14 @@
+ok   the source's mean over the different sequences is f(x): 153 multisets of up to 6 gaps
+ok   the example with a stick of length 12
+ok   the theorem: 1665 vectors with 2 to 9 entries, equality 51 times on the left and 30 times on the right, only as stated
+ok   the two extremal vectors, N = 2 to 10
+ok   the constants, N = 2 to 3000
+ok   cyclic shifts and the mean of V: 101 vectors, all orders
+ok   the bound for the mean difference: 3278 vectors, equality only for equal steps
+ok   consecutive partial sums in every order: 11 of 2086 vectors, N = 2 to 7, only the stated ones
+ok   random signs: 1197 vectors with 1 to 7 entries
+ok   the moments in the proofs of the lower bounds: 105 vectors
+ok   the step to random signs: 46 vectors
+ok   the polynomial below the root
+planted errors found: 12 of 12
+ALL TESTS PASS

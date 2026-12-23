@@ -1,0 +1,259 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rbar}{\bar r}
+
+\title[Average discrepancy over all orders of the gaps]{The average discrepancy over all orders of the gaps:\\ a conjecture of Tom\'as Garc\'ia}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/gap-permutation-discrepancy}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Cut the unit interval into $N$ gaps with standard deviation $\sigma$. Compare the end points of the gaps with the equally spaced points $i/N$, and add up the $N$ distances. Let $\rbar$ be the mean of this sum over all orders of the gaps. R.~Tom\'as Garc\'ia conjectured in 2026 that $c_1\sigma N^{3/2}\le\rbar\le c_2\sigma N^{3/2}$ with absolute constants $c_1,c_2>0$, and proposed the values $c_1=1/(3\sqrt2)$ and $c_2=\frac49\sqrt{2/3}$. We show that the conjecture is true and that both proposed values are best possible. For every $N\ge2$ we give the sharp lower and upper bound with all cases of equality. The upper bound follows from cyclic shifts and the classical bound for the Gini mean difference, the lower bound from the Khinchin inequality with Szarek's constant. All of this is also proved in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and the answer}\label{sec:intro}
+Let $S=\{a_1<a_2<\dots<a_N\}\subset(0,1]$ with $a_N=1$, and let $a_0=0$. The \emph{gaps} are $g_i=a_i-a_{i-1}>0$, and their sum is $1$. In \cite{TG} the average local discrepancy of $S$ is
+\[
+ r_S=\sum_{i=1}^N\Bigl|a_i-\frac iN\Bigr| ,
+\]
+and $\rbar_S$ is the mean of $r_T$ over all sequences $T$ that arise from $S$ by a permutation of the gaps. Let $\sigma_S$ be the standard deviation of the gaps. R.~Tom\'as Garc\'ia states \cite[Section~3, p.~10]{TG}:
+\begin{quote}
+``\textbf{Conjecture 1.} There exist absolute constants $c_1,c_2>0$ such that, for every sequence $S$ in the unit interval,
+$c_1\sigma_SN^{3/2}\le\rbar_S\le c_2\sigma_SN^{3/2}$. On the basis of the numerical evidence currently available, one may tentatively take $c_1=\frac1{3\sqrt2}$, $c_2=\frac49\sqrt{\frac23}$. These values should, however, be regarded as empirical and provisional.''
+\end{quote}
+
+\emph{Conventions.} If some gaps are equal, different orders can give the same sequence. Each sequence arises from the same number of orders, so $\rbar_S$ is also the mean over all $N!$ orders. We take $\sigma_S^2=\frac1N\sum(g_i-\frac1N)^2$, with division by $N$. This is the convention for which the formula for one distinct gap in \cite[p.~10]{TG} is correct. For $N=1$ both sides of the conjecture are $0$, so let $N\ge2$.
+
+Put $x_i=g_i-\frac1N$. Then $\sum x_i=0$, and $a_i-\frac iN=x_1+\dots+x_i$. For any real $x_1,\dots,x_N$ with sum $0$ let $\pi$ be a uniformly random order and
+\[
+ S_j=x_{\pi(1)}+\dots+x_{\pi(j)}\quad(0\le j\le N),\qquad f(x)=\sum_{j=1}^{N-1}\E|S_j|,\qquad \|x\|=\Bigl(\sum x_i^2\Bigr)^{1/2} .
+\]
+So $S_0=S_N=0$, $\rbar_S=f(x)$ and $\|x\|=\sigma_S\sqrt N$.
+
+\begin{theorem}\label{main}
+Let $N\ge2$, and let $x_1,\dots,x_N$ be real numbers with sum $0$. Then
+\[
+ \frac{N+1}{3\sqrt2}\,\|x\|\ \le\ f(x)\ \le\ \frac{N+1}3\sqrt{\frac{N-1}N}\,\|x\| .
+\]
+For $x\ne0$ equality holds on the left if and only if exactly two of the $x_i$ are not $0$, and on the right if and only if all $x_i$ but one are equal.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+For $N\ge2$
+\begin{equation}\label{range}
+ \Bigl(1+\frac1N\Bigr)\frac1{3\sqrt2}\;\sigma_SN^{3/2}\le\rbar_S\le\frac{\sqrt{N-1}\,(N+1)}{3N^{3/2}}\;\sigma_SN^{3/2} .
+\end{equation}
+So the conjecture is true with $c_1=\frac1{3\sqrt2}$ and $c_2=\frac49\sqrt{\frac23}$, and no larger $c_1$ and no smaller $c_2$ is possible. If $\sigma_S>0$, then $\rbar_S=c_2\sigma_SN^{3/2}$ holds if and only if $N=3$ and exactly two of the three gaps are equal, and $\rbar_S=c_1\sigma_SN^{3/2}$ never holds.
+\end{corollary}
+\begin{proof}
+\eqref{range} is Theorem~\ref{main} with $\|x\|=\sigma_S\sqrt N$. Every vector $x$ with sum $0$ becomes a vector of positive gaps if we multiply it by a small positive number and add $\frac1N$. So both bounds in \eqref{range} are attained for every $N$. The left factor in \eqref{range} is larger than $c_1$ and tends to $c_1$ for $N\to\infty$. With $u=\frac1N$ the square of the right factor is $h(u)=\frac19(1-u)(1+u)^2$, and $h'(u)=\frac19(1+u)(1-3u)$. So on $(0,\frac12]$ the function $h$ has its only maximum at $u=\frac13$, with the value $\frac{32}{243}=\bigl(\frac49\bigr)^2\frac23$.
+\end{proof}
+
+Figure~\ref{fig} shows \eqref{range}. For $N=2$ the two bounds agree. For $N\ge3$ the unit vectors with sum $0$ form a connected set, so the ratio $\rbar_S/(\sigma_SN^{3/2})$ takes every value between them.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/range.tikz}
+\caption{All possible values of $\rbar_S/(\sigma_SN^{3/2})$ for $N$ gaps. The dashed lines are the values proposed in \cite{TG}. The upper one is reached for $N=3$ only, the lower one is approached for $N\to\infty$.}\label{fig}
+\end{figure}
+
+\subsection*{What comes from where} The conjecture, the two constants and both extremal families are from \cite{TG}: the ``plus--minus sequence'' with the gaps $\frac1N+y$ and $\frac1N-y$ and all others $\frac1N$, for which $\rbar_S\sim\sigma_SN^{3/2}/(3\sqrt2)$ is stated there, and the ``Single-distinct-gap sequence'', with $\rbar_S=\sigma_S\sqrt{N-1}\,(N+1)/3$. What we add are the proofs that nothing lies outside these values. The lower bound uses the best constant in the Khinchin inequality for the first moment, due to Szarek \cite{Sz}, see also Lata\l a and Oleszkiewicz \cite{LO}. The upper bound uses the classical bound of the Gini mean difference by the standard deviation, see for example \cite{LZ}. Averages over permutations together with variants of the Khinchin inequality also occur in the theory of Banach spaces, for example in K\"onig, Sch\"utt and Tomczak-Jaegermann \cite{KST}. We found no earlier proof of the conjecture or of Theorem~\ref{main}; Section~\ref{sec:status} says where we looked.
+
+The motive in \cite{TG} is the Farey sequence and its link with the Riemann Hypothesis. The conjecture concerns the mean over all orders of the gaps. It says nothing about the one order in which the Farey gaps really come, and we claim nothing about number theory.
+
+\section{Preparations}\label{sec:prep}
+The first $j$ places of a random order hold a uniformly random $j$-element set of indices, and so do any other $j$ fixed places. So
+\begin{equation}\label{subset}
+ \E|S_j|=\binom Nj^{-1}\sum_{|J|=j}\Bigl|\sum_{i\in J}x_i\Bigr| .
+\end{equation}
+Hence $f$ is a convex function, does not depend on the order of the $x_i$, and $f(cx)=|c|f(x)$. Since $\sum x_i=0$, passing to the complement of $J$ gives $\E|S_j|=\E|S_{N-j}|$. As $\sum_{i\ne k}x_ix_k=-\|x\|^2$,
+\begin{equation}\label{second}
+ \E S_j^2=\frac jN\|x\|^2-\frac{j(j-1)}{N(N-1)}\|x\|^2=\frac{j(N-j)}{N(N-1)}\|x\|^2,\qquad \sum_{j=1}^{N-1}j(N-j)=\frac{N(N^2-1)}6 .
+\end{equation}
+
+\emph{The extremal vectors.} Let $x=(y,-y,0,\dots,0)$. Then $|S_j|=|y|$ if exactly one of the first two indices is in $J$, and $S_j=0$ otherwise. So $\E|S_j|=|y|\frac{2j(N-j)}{N(N-1)}$. Let $z=(y,-\frac y{N-1},\dots,-\frac y{N-1})$. Then $|S_j|$ is $|y|\frac{N-j}{N-1}$ with probability $\frac jN$ and $|y|\frac j{N-1}$ with probability $\frac{N-j}N$, and $\E|S_j|$ is the same number as before. So by \eqref{second}
+\begin{equation}\label{extremal}
+ f(x)=f(z)=\frac{N+1}3|y|,\qquad \|x\|=\sqrt2\,|y|,\qquad \|z\|=\sqrt{\frac N{N-1}}\,|y| .
+\end{equation}
+These are the two equalities in Theorem~\ref{main}. Every $x\ne0$ with sum $0$ and exactly two entries $\neq0$, and every $x\neq0$ with sum $0$ and all entries but one equal, is of this form up to order.
+
+\emph{A random subset.} Let $\xi_1,\dots,\xi_N$ be independent with $\PP(\xi_i=1)=t$ and $\PP(\xi_i=0)=1-t$, and let $S(t)=\sum x_i\xi_i$. The probability that exactly $j$ of the $\xi_i$ are $1$ is $\binom Njt^j(1-t)^{N-j}$. Its integral over $0\le t\le1$ is $\frac1{N+1}$. Given that number, the subset is uniformly random. So for every function $\varphi$
+\begin{equation}\label{integral}
+ \int_0^1\E\,\varphi(S(t))\,dt=\frac1{N+1}\sum_{j=0}^N\E\,\varphi(S_j),\qquad\text{in particular}\quad\int_0^1\E|S(t)|\,dt=\frac{f(x)}{N+1} .
+\end{equation}
+
+\section{A short proof of the conjecture with a smaller constant}\label{sec:short}
+Conjecture~1 as stated asks only for some constants. For the upper bound, the sharp inequality already has a short proof (Section~\ref{sec:upper}). For the lower bound, fourth moments give a constant that is only $9\%$ smaller than the best one.
+
+\begin{proposition}\label{weak}
+Let $N\ge2$ and $\sum x_i=0$. Then $f(x)\ge\frac{\sqrt{15}}{18}(N+1)\|x\|$, where $\frac{\sqrt{15}}{18}=0.2151\ldots$ and $\frac1{3\sqrt2}=0.2357\ldots$
+\end{proposition}
+\begin{proof}
+Let $\|x\|=1$ and $s_4=\sum x_i^4$. As $\sum x_i=0$, we have $S(t)=\sum x_i(\xi_i-t)$, a sum of independent terms with mean $0$. With $w=t(1-t)$ we have $\E(\xi_i-t)^2=w$ and $\E(\xi_i-t)^4=w(1-3w)$. So $\E S(t)^2=w$ and
+\[
+ \E S(t)^4=\sum_ix_i^4w(1-3w)+3\sum_{i\ne k}x_i^2x_k^2w^2=3w^2+s_4(w-6w^2) .
+\]
+Now let $t$ be uniformly random in $[0,1]$ too, and write $Y$ for $S(t)$. As $\int w\,dt=\frac16$ and $\int w^2dt=\frac1{30}$, we get $\E Y^2=\frac16$ and $\E Y^4=\frac1{10}-\frac{s_4}{30}\le\frac1{10}$. By H\"older's inequality $\E Y^2=\E|Y|^{2/3}|Y|^{4/3}\le(\E|Y|)^{2/3}(\E Y^4)^{1/3}$. So by \eqref{integral}
+\[
+ \frac{f(x)}{N+1}=\E|Y|\ge\frac{(\E Y^2)^{3/2}}{(\E Y^4)^{1/2}}\ge\sqrt{\frac{10}{216}}=\frac{\sqrt{15}}{18} .\qedhere
+\]
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+\begin{lemma}[the bound for the Gini mean difference, classical]\label{gini}
+Let $y_0\le y_1\le\dots\le y_{N-1}$ be real numbers, $N\ge2$, with mean $\bar y$, and let $V=\sum(y_k-\bar y)^2$. Then
+\[
+ \sum_{i,l=0}^{N-1}|y_i-y_l|\le2\,\Bigl(\frac{N(N^2-1)}3\,V\Bigr)^{1/2},
+\]
+with equality if and only if $y_k-\bar y=c\,(2k-N+1)$ for all $k$, with some $c\ge0$.
+\end{lemma}
+\begin{proof}
+In $\sum_{i<l}(y_l-y_i)$ the number $y_k$ occurs $k$ times with the sign $+$ and $N-1-k$ times with the sign $-$. The integers $2k-N+1$ have the sum $0$, and the sum of their squares is $\frac{N(N^2-1)}3$. So
+\[
+ \sum_{i,l}|y_i-y_l|=2\sum_k(2k-N+1)y_k=2\sum_k(2k-N+1)(y_k-\bar y) ,
+\]
+and the claim is the Cauchy--Schwarz inequality with its case of equality.
+\end{proof}
+
+\begin{proof}[Proof of the right inequality in Theorem~\ref{main}]
+We use the partial sums $S_0,S_1,\dots,S_{N-1}$. For $0\le i<l\le N-1$ the number $S_l-S_i$ is the sum of the terms at $l-i$ fixed places of the random order. So it has the distribution of $S_{l-i}$. There are $N-j$ pairs with $l-i=j$. With $\E|S_j|=\E|S_{N-j}|$ we get
+\begin{equation}\label{shift}
+ \sum_{i,l=0}^{N-1}\E|S_i-S_l|=2\sum_{j=1}^{N-1}(N-j)\E|S_j|=N\sum_{j=1}^{N-1}\E|S_j|=N f(x) .
+\end{equation}
+(This is the effect of cyclic shifts: as the total sum is $0$, the starting point of a cyclic order does not matter.) In the same way $\sum_{i,l}\E(S_i-S_l)^2=N\sum_j\E S_j^2$. Let $V$ be the sum of the squared deviations of $S_0,\dots,S_{N-1}$ from their mean. This is a random variable, and $\sum_{i,l}(S_i-S_l)^2=2NV$. So by \eqref{second}
+\begin{equation}\label{EV}
+ \E V=\frac12\sum_{j=1}^{N-1}\E S_j^2=\frac{N+1}{12}\,\|x\|^2 .
+\end{equation}
+For every order we apply Lemma~\ref{gini} to the numbers $S_0,\dots,S_{N-1}$, sorted by size. Then we take the mean and use $\E V^{1/2}\le(\E V)^{1/2}$:
+\begin{equation}\label{chain}
+ Nf(x)\le2\Bigl(\frac{N(N^2-1)}3\Bigr)^{1/2}\E V^{1/2}\le2\Bigl(\frac{N(N^2-1)}3\cdot\frac{N+1}{12}\Bigr)^{1/2}\|x\|=\frac{N+1}3\sqrt{N(N-1)}\;\|x\| .
+\end{equation}
+Division by $N$ gives the claim.
+\end{proof}
+
+\begin{proof}[The case of equality on the right]
+By \eqref{extremal} equality holds if all $x_i$ but one are equal. Conversely, let $x\ne0$ and let equality hold. Then both steps of \eqref{chain} are equalities. The second one shows that $V$ has the same value for all orders, namely $\E V>0$. The first one shows that for every order equality holds in Lemma~\ref{gini}. So for every order the numbers $S_0,\dots,S_{N-1}$, sorted by size, form an arithmetic progression with the step $2c$, and $c>0$ is given by $V=c^2\frac{N(N^2-1)}3$. So the step is the same for all orders. We scale $x$ so that it is $1$.
+
+Since $S_0=0$, we now have for every order:
+\begin{equation}\label{interval}
+ S_0,S_1,\dots,S_{N-1}\text{ are, in some order, }N\text{ consecutive integers.}
+\end{equation}
+Each $x_i$ is $S_1$ for some order, so all $x_i$ are integers. No sum over a set $J$ of indices with $1\le|J|\le N-1$ is $0$. Otherwise we take an order that begins with $J$ and get $S_{|J|}=0=S_0$, against \eqref{interval}. In particular no $x_i$ is $0$. Let $P$ be the number of positive $x_i$ and $M=N-P$ the number of negative ones. Both are at least $1$, as the sum is $0$. Let $p$ be the largest $x_i$ and $-m$ the smallest one.
+
+\emph{First order: all positive terms first.} The partial sums rise from $0$ to the sum $\Sigma$ of the positive terms, and then they fall to $S_N=0$. So the smallest of $S_0,\dots,S_{N-1}$ is $0$ and the largest is $\Sigma$. By \eqref{interval} $\Sigma=N-1$. The other $P-1$ positive terms are at least $1$, so
+\begin{equation}\label{pm}
+ p\le N-1-(P-1)=M,\qquad\text{and in the same way}\qquad m\le P ,
+\end{equation}
+because the negative terms have the sum $-(N-1)$.
+
+\emph{Second order: greedy.} If the current partial sum is $\le0$, the next term is a positive one, otherwise a negative one. This is always possible: as long as terms remain, they have the sum $-S_i$ and none of them is $0$. So for $S_i\le0$ there is a positive one among them, and for $S_i>0$ a negative one. By induction all partial sums lie between $1-m$ and $p$. Indeed, $S_0=0$ does. From $1-m\le S_i\le0$ we go up by at least $1$ and at most $p$. From $1\le S_i\le p$ we go down by at least $1$ and at most $m$. By \eqref{interval} there are at least $N$ integers from $1-m$ to $p$, so $p+m\ge N=M+P$.
+
+With \eqref{pm} it follows that $p=M$ and $m=P$, and that there is equality in \eqref{pm}. So all positive terms except one of size $p$ are $1$, and all negative terms except one of size $-m$ are $-1$. If $P\ge2$ and $M\ge2$, then there are a term $1$ and a term $-1$ with the sum $0$, and they are only two of $N\ge4$ terms. This was excluded. So $P=1$ or $M=1$. If $P=1$, then $m=1$ and all negative terms are $-1$. If $M=1$, then $p=1$ and all positive terms are $1$. In both cases all $x_i$ but one are equal.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+\begin{lemma}[Szarek \cite{Sz}]\label{szarek}
+Let $c_1,\dots,c_n$ be real and let $\eps_1,\dots,\eps_n$ be independent random signs, $\PP(\eps_i=1)=\PP(\eps_i=-1)=\frac12$. Then $\E\bigl|\sum\eps_ic_i\bigr|\ge\frac1{\sqrt2}\bigl(\sum c_i^2\bigr)^{1/2}$.
+\end{lemma}
+For completeness we add a short proof. It is the proof of Lata\l a and Oleszkiewicz \cite{LO}, who treat vectors in any normed space, written here for real numbers and with Walsh functions.
+\begin{proof}
+Let $h(\eps)=|\sum\eps_ic_i|$ for $\eps\in\{1,-1\}^n$, and let $\eps^{(i)}$ be $\eps$ with the $i$-th sign changed. Then $\sum_i\eps^{(i)}_k=(n-2)\eps_k$, so by the triangle inequality $\sum_ih(\eps^{(i)})\ge|n-2|\,h(\eps)\geq(n-2)h(\eps)$. Hence the function $Lh(\eps)=\frac12\sum_i\bigl(h(\eps)-h(\eps^{(i)})\bigr)$ satisfies $Lh\le h$, and $\E h\,Lh\le\E h^2$, since $h\ge0$. Write $h=\sum_A\hat h_Aw_A$ with the orthonormal functions $w_A(\eps)=\prod_{i\in A}\eps_i$, $A\subseteq\{1,\dots,n\}$. Then $Lw_A=|A|w_A$. As $h(-\eps)=h(\eps)$, we have $\hat h_A=0$ for odd $|A|$. So
+\[
+ \E h^2\ge\E h\,Lh=\sum_A|A|\,\hat h_A^2\ge2\sum_{A\ne\emptyset}\hat h_A^2=2\bigl(\E h^2-(\E h)^2\bigr) .
+\]
+This says $(\E h)^2\ge\frac12\E h^2=\frac12\sum c_i^2$.
+\end{proof}
+
+\begin{lemma}\label{single}
+Let $N\ge2$ and $\sum x_i=0$. Then $f(x)\ge\frac{N+1}3\max|x_i|$. If equality holds, then $\sum|x_i|=2\max|x_i|$.
+\end{lemma}
+\begin{proof}
+Let $|x_1|$ be the maximum. The mean of $x$ over all permutations of $x_2,\dots,x_N$ is the vector $z=(x_1,-\frac{x_1}{N-1},\dots,-\frac{x_1}{N-1})$. By \eqref{subset} each $\E|S_j|$ is a convex function of $x$ that does not depend on the order of the $x_i$. So each $\E|S_j|$ is at least as large for $x$ as for $z$, and the claim follows from \eqref{extremal}. If $f(x)=f(z)$, then the values of $\E|S_j|$ agree for every $j$. For $j=1$ this says $\frac1N\sum|x_i|=\frac1N\cdot2|x_1|$.
+\end{proof}
+
+\begin{proof}[Proof of the left inequality in Theorem~\ref{main}]
+Let $\|x\|=1$.
+
+\emph{Case 1: $\max|x_i|\ge\frac1{\sqrt2}$.} Then $f(x)\ge\frac{N+1}3\max|x_i|\ge\frac{N+1}{3\sqrt2}$ by Lemma~\ref{single}.
+
+\emph{Case 2: $\max|x_i|<\frac1{\sqrt2}$.} Then $s_4:=\sum x_i^4\le\max x_i^2<\frac12$. Let $0\le t\le\frac12$ and $p=2t$. We choose the random subset behind $S(t)$ in two steps. First we put each index into a set $B$ with probability $p$, independently. Then we keep each index of $B$ with probability $\frac12$. Let
+\[
+ X_B=\sum_{i\in B}x_i,\qquad Q_B=\sum_{i\in B}x_i^2,\qquad R=X_B^2+Q_B .
+\]
+With random signs $\eps_0,\eps_1,\dots,\eps_N$, independent of each other and of $B$, we have
+\[
+ \E|S(t)|=\E\Bigl|\sum_{i\in B}\frac{1+\eps_i}2x_i\Bigr|=\frac12\,\E\Bigl|X_B+\sum_{i\in B}\eps_ix_i\Bigr|=\frac12\,\E\Bigl|\eps_0X_B+\sum_{i\in B}\eps_ix_i\Bigr|\ge\frac1{2\sqrt2}\,\E R^{1/2} .
+\]
+The third equality holds because, for fixed $B$, the sum over $B$ has a symmetric distribution. The last step is Lemma~\ref{szarek} for fixed $B$. As $\sum x_i=0$, the complementary subset shows $\E|S(t)|=\E|S(1-t)|$. So by \eqref{integral}
+\begin{equation}\label{half}
+ \frac{f(x)}{N+1}=2\int_0^{1/2}\E|S(t)|\,dt\ge\frac1{2\sqrt2}\int_0^1\E R^{1/2}\,dp .
+\end{equation}
+For $r=s^2$ with $s\ge0$ we have $s-\frac{3s^2-s^4}2=\frac{s(s-1)^2(s+2)}2\ge0$, that is,
+\begin{equation}\label{poly}
+ r^{1/2}\ge\tfrac12(3r-r^2)\qquad(r\ge0) .
+\end{equation}
+So we need two moments of $R$. Let $q=1-p$, and let $\eta_i$ be $1-p$ if $i\in B$, and $-p$ if not. The $\eta_i$ are independent, with $\E\eta_i=0$, $\E\eta_i^2=pq$, $\E\eta_i^3=pq(q-p)$ and $\E\eta_i^4=pq(1-3pq)$. Moreover $X_B=\sum x_i\eta_i$, because $\sum x_i=0$, and $Q_B=p+\sum x_i^2\eta_i$. So
+\begin{align*}
+ \E X_B^2&=pq, & \E X_B^4&=3p^2q^2+s_4(pq-6p^2q^2),\\
+ \E Q_B&=p, & \E X_B^2Q_B&=p^2q+s_4\,pq(q-p),\\
+ && \E Q_B^2&=p^2+s_4\,pq .
+\end{align*}
+The integrals over $0\le p\le1$ of $p$, $p^2$, $pq$, $p^2q$, $p^2q^2$ and $pq(q-p)$ are $\frac12$, $\frac13$, $\frac16$, $\frac1{12}$, $\frac1{30}$ and $0$. Therefore
+\[
+ \int_0^1\E R\,dp=\frac16+\frac12=\frac23,\qquad
+ \int_0^1\E R^2\,dp=\Bigl(\frac1{10}+\frac16+\frac13\Bigr)+s_4\Bigl(\frac16-\frac15+0+\frac16\Bigr)=\frac35+\frac2{15}s_4<\frac23 ,
+\]
+as $s_4<\frac12$. By \eqref{poly} the last integral in \eqref{half} is larger than $\frac12\bigl(3\cdot\frac23-\frac23\bigr)=\frac23$. So $f(x)>\frac{N+1}{3\sqrt2}$.
+\end{proof}
+
+\begin{proof}[The case of equality on the left]
+By \eqref{extremal} equality holds if exactly two $x_i$ are not $0$. Conversely, let $\|x\|=1$ and let equality hold. Case~2 is strict, so we are in Case~1, with equality in both of its steps. So $\max|x_i|=\frac1{\sqrt2}$, and by Lemma~\ref{single} $\sum|x_i|=\sqrt2$. Let $|x_1|=\frac1{\sqrt2}$. Then
+\[
+ \sum_{i\ge2}|x_i|=\frac1{\sqrt2}\qquad\text{and}\qquad\sum_{i\ge2}x_i^2=1-\frac12=\Bigl(\sum_{i\ge2}|x_i|\Bigr)^2 .
+\]
+So $|x_i||x_k|=0$ for all $2\le i<k$, and exactly one of $x_2,\dots,x_N$ is not $0$.
+\end{proof}
+This completes the proof of Theorem~\ref{main}.
+
+\begin{remark}
+If the standard deviation is taken with division by $N-1$, call it $\sigma'_S=\sigma_S\sqrt{N/(N-1)}$, then the conjecture still holds with both proposed values. By \eqref{range} the lower factor becomes $\frac1{3\sqrt2}(1+\frac1N)(1-\frac1N)^{1/2}$, which is larger than $\frac1{3\sqrt2}$ for $N\ge2$ and tends to it. The upper factor becomes $\frac13(1-\frac1{N^2})$. So the best upper constant would then be $\frac13$, and it would not be attained.
+\end{remark}
+
+\section{Programs, searches and status}\label{sec:status}
+\emph{Programs.} The proofs are by hand and use no computer. \file{check/run.sh} takes a few seconds and tests them with whole numbers and fractions only; roots are avoided by comparing squares. It tests Theorem~\ref{main}, its cases of equality and Proposition~\ref{weak} for all $1665$ vectors (up to order) of integers with sum $0$ in the boxes $|x_i|\le6,14,10,7,5,4,3,2$ for $N=2,\dots,9$. It also compares $f$ with the definition in \cite{TG}, and tests \eqref{shift}, \eqref{EV}, Lemmas~\ref{gini} and \ref{szarek}, the consequence of \eqref{interval} and all moments. Each test is repeated with a planted error and has to notice it. These are tests, not proofs.
+
+\emph{Searches for earlier work.} On 23 December 2026 DataCite, zbMATH, Zenodo and the web were searched, with few queries. No earlier proof was found, and no record in DataCite that cites \cite{TG}. arXiv and Crossref could not be searched directly on that day, and MathSciNet was not searched. We have not read \cite{Sz}, \cite{LZ} and \cite{KST}. The facts that we need from the first two are proved above, and \cite{KST} is known to us from its review in zbMATH only.
+
+\emph{Status.} The notes behind this paper contained the lower bound and a weaker upper bound. They were refereed once by a separate AI session with its own programs. It found no error and asked for small corrections, which are included. It also found the sharp upper bound and the cases of equality on both sides. When this paper was written, all proofs, with the cases of equality, were gone through again step by step. Proposition~\ref{weak} and the proof of Lemma~\ref{szarek} were added at that point. Then another separate session refereed the whole paper with its own programs. It read every proof line by line, also the cases of equality, Proposition~\ref{weak} and the proof of Lemma~\ref{szarek}. It found no error in the proofs. Its small corrections of the text are included. After that, Theorem~\ref{main}, Corollary~2 and Proposition~\ref{weak} were proved in Lean~4 with Mathlib, with the three standard axioms only (folder \file{lean}). The remark on division by $N-1$ and the claim that every value between the two bounds occurs are not in Lean. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the Lean proof, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{KST} H. K\"onig, C. Sch\"utt, N. Tomczak-Jaegermann, \emph{Projection constants of symmetric spaces and variants of Khintchine's inequality}, J. Reine Angew. Math. \textbf{511} (1999), 1--42. Not read by us.
+\bibitem{LZ} R. La Haye, P. Zizler, \emph{The Gini mean difference and variance}, Metron \textbf{77} (2019), no.~1, 43--52. Not read by us.
+\bibitem{LO} R. Lata\l a, K. Oleszkiewicz, \emph{On the best constant in the Khinchin--Kahane inequality}, Studia Math. \textbf{109} (1994), 101--104.
+\bibitem{Sz} S. J. Szarek, \emph{On the best constants in the Khinchin inequality}, Studia Math. \textbf{58} (1976), 197--208. Not read by us.
+\bibitem{TG} R. Tom\'as Garc\'ia, \emph{A general lower bound for average local discrepancy and an application to the Farey sequence}, Mathematics \textbf{14} (2026), 2543, \href{https://doi.org/10.3390/math14142543}{doi:10.3390/math14142543}.
+\end{thebibliography}
+\end{document}
